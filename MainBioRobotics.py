@@ -23,9 +23,10 @@ def Semilla():
     robot.straight(220,Stop.HOLD)
     robot.turn(46,Stop.HOLD)
     robot.straight(220,Stop.HOLD)
-    motor_d.run_angle(300,28,Stop.HOLD)
+    wait(100)
+    motor_d.run_angle(300,33,Stop.HOLD)
     robot.settings(straight_speed=700,straight_acceleration=600)
-    robot.straight(-450,Stop.HOLD)
+    robot.straight(-500,Stop.HOLD)
 
 def Dron():
     #Misión dron
@@ -35,13 +36,20 @@ def Dron():
     wait(100)
     robot.straight(35,Stop.HOLD)
     wait(100)
-    robot.straight(3,Stop.HOLD)
-    robot.turn(-150,Stop.HOLD)
+    #robot.straight(1,Stop.HOLD)
+    robot.turn(-170,Stop.HOLD)
     wait(100)
-    robot.straight(-85,Stop.HOLD)
+    robot.straight(-25,Stop.HOLD)
     robot.turn(30,Stop.HOLD)
-    robot.arc(-120, angle=-95, then=Stop.HOLD)
-    robot.straight(-600,Stop.HOLD)
+    robot.turn(-50,Stop.HOLD)
+    wait(100)
+    robot.straight(-83,Stop.HOLD)
+    robot.turn(30,Stop.HOLD)
+    wait(100)
+    robot.arc(-200, angle=-125, then=Stop.HOLD)
+    robot.turn(60,Stop.HOLD)
+    wait(100)
+    robot.straight(-650,Stop.HOLD)
 
 def Roca():
     #Misión de la roca
