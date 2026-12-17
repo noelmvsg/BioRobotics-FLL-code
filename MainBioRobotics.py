@@ -30,17 +30,25 @@ def Semilla():
 def Dron():
     #Misión dron
     robot.straight(620,Stop.HOLD)
-    robot.turn(-15,Stop.HOLD)
-    robot.straight(55,Stop.HOLD)
-    robot.turn(-70,Stop.HOLD)
-    robot.straight(-55,Stop.HOLD)
-    robot.turn(85,Stop.HOLD)
-    robot.straight(-660,Stop.HOLD)
+    robot.turn(-41,Stop.HOLD)
+    robot.straight(25,Stop.HOLD)
+    wait(100)
+    robot.straight(35,Stop.HOLD)
+    wait(100)
+    robot.straight(3,Stop.HOLD)
+    robot.turn(-150,Stop.HOLD)
+    wait(100)
+    robot.straight(-85,Stop.HOLD)
+    robot.turn(30,Stop.HOLD)
+    robot.arc(-120, angle=-95, then=Stop.HOLD)
+    robot.straight(-600,Stop.HOLD)
 
 def Roca():
     #Misión de la roca
-    robot.straight(255,Stop.HOLD)
-    robot.straight(-340,Stop.HOLD)
+    robot.straight(350,Stop.HOLD)
+    robot.turn(-13,Stop.HOLD)
+    motor_c.run_angle(500,60,Stop.HOLD)
+    robot.straight(-200,Stop.HOLD)
 
 def Raiz_Hojas():
     robot.straight(500,Stop.HOLD)
@@ -103,9 +111,12 @@ def Puente():
     robot.turn(22,Stop.HOLD)
     robot.straight(120,Stop.HOLD)
 
+def Arco():
+    robot.arc(100, angle=-90, then=Stop.HOLD)
+
 def main(): 
     while True:
-        seleccion=hub_menu("1","2","3","4","5","6","7","8")
+        seleccion=hub_menu("1","2","3","4","5","6","7","8","9")
         
         if seleccion=="1":
             hub.light.on(Color.BLUE)
@@ -139,5 +150,8 @@ def main():
             hub.light.on(Color.VIOLET)
             Puente()
 
-if _name_ == "_main_":
+        elif seleccion=="9":
+            Arco()
+
+if __name__ == "__main__":
     main()
